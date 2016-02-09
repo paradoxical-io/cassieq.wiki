@@ -1,5 +1,3 @@
-## How does CassieQ work?
-
 CassieQ avoids modeling off of deletes by instead bucketizing messages and keeping track of which bucket the reader is on.  The highest level overview is that there is a monotonic value assigned to each message (created by using atomic actions in cassandra). Given the bucket size (which is determined on queue create) messages go into a bucket by doing
 
 ```
