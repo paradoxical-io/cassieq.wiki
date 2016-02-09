@@ -3,6 +3,8 @@ CassieQ has three forms of authentication
 - Global account access via key
 - Endpoint signing by key
 - Granular access via permission claims by account
+
+All configuration is done via the CassieQ admin port API
  
 ### Claims
 
