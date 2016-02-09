@@ -1,0 +1,56 @@
+To get started using CassieQ first pull down the docker container.  
+
+```
+docker pull paradoxical/cassieq
+```
+
+## Bootstrapping
+
+You'll need to have a keyspace and a contact point to hit your cassandra cluster, along with a username and password for credentials.  CassieQ requires specific tables to be set up for tracking, and can bootstrap the tables for you.
+
+```
+docker run -it \
+    -e KEYSPACE="" \
+    -e CONTACT_POINTS="" \
+    -e USERNAME="" \
+    -e PASSWORD="" \
+    bootstrap
+```
+
+## Running cassieq
+
+To run cassieq do
+
+```
+docker run -it \
+    -e KEYSPACE="" \
+    -e CONTACT_POINTS="" \
+    -e USERNAME="" \
+    -e PASSWORD="" \
+    paradoxical/cassieq
+```
+
+CassieQ opens up 2 ports, 8080 and 8081.  8080 is the public API and should be secured as such. 8081 is the admin port and should not be made publicly visible
+
+## Available env vars
+
+Nested properties are only enabled if the parent is enabled
+
+- CLUSTER_NAME
+- KEYSPACE
+- CONTACT_POINTS
+- AUTH_PROVIDER - defaults to "plainText"
+- USERNAME
+- PASSWORD
+- CONSISTENCY_LEVEL - defaults to LOCAL_QUOURUM
+- CASSANDRA_PORT - defaults to 9042
+- USE_SSL - "true" or "false"
+  - SSL_PORT - defaults to 9043
+  - DATA_CENTER - uses this data center as a load balancing policy
+- USE_METRICS_GRAPHITE - "true" or "false"
+  - GRAPHITE_URL 
+  - GRAPHITE_PREFIX 
+- LOGSTASH_CUSTOM_APP_NAME
+
+
+    
