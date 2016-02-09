@@ -1,5 +1,3 @@
-## Authentication
-
 CassieQ has three forms of authentication
  
 - Global account access via key
@@ -67,3 +65,7 @@ And taking this signed value and putting it in the auth header as
 ```
 Signed: <signature>
 ```
+
+## Key rotation
+
+CassieQ supports multiple keys per account, so you can safely rotate keys without breaking current consumers. To rotate keys, create a new key and re-generate permissions. Leave the old key intact.  Distribute the new permissions query params to all your clients. When you are satisfied that the expected clients have the new credentials, you can delete the old key.
