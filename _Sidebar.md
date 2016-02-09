@@ -3,4 +3,5 @@
    - [Authentication](Authentication)
    - [Recipes](Recipes)
    - [Statistics](Statistics)
+   - [Custom config files](Configs)
 - [How does CassieQ work](How does CassieQ work)
