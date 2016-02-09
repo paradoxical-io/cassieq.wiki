@@ -27,10 +27,14 @@ docker run -it \
     -e CONTACT_POINTS="" \
     -e USERNAME="" \
     -e PASSWORD="" \
+    -p 8080:8080 -p 8081:8081 \
     paradoxical/cassieq
 ```
 
-CassieQ opens up 2 ports, 8080 and 8081.  8080 is the public API and should be secured as such. 8081 is the admin port and should not be made publicly visible
+CassieQ opens up 2 ports, 8080 and 8081.  
+
+- 8080 is the public API and should be secured as such
+- 8081 is the admin port and should not be made publicly visible
 
 ## Available env vars
 
