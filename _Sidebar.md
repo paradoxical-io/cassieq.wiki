@@ -1,3 +1,3 @@
-- [Overview](https://github.com/paradoxical-io/cassieq/wiki/)
-   - [Getting started](https://github.com/paradoxical-io/cassieq/wiki/Getting-started)
+- [Overview](.)
+   - [Getting started](Getting-started)
    - [Authentication](Authentication)
