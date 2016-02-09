@@ -3,4 +3,4 @@
    - [Authentication](Authentication)
    - [Recipes](Recipes)
    - [Statistics](Statistics)
-- [How does CassieQ work](How does CassieQ work?)
+- [How does CassieQ work](How does CassieQ work)
