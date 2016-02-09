@@ -10,3 +10,5 @@ CassieQ is fully encapsulated and only needs to know your cassandra information.
 passing the cassandra cluster credentials and connection information via docker env vars and auto populating
 the tracking tables for queues.
 
+For more information please see the side bar
+
