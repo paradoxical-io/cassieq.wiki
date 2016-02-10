@@ -14,6 +14,7 @@ docker run -it \
     -e CONTACT_POINTS="" \
     -e USERNAME="" \
     -e PASSWORD="" \
+    paradoxical/cassieq \
     bootstrap
 ```
 
