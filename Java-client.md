@@ -8,7 +8,7 @@ Pull back our java client from maven
 </dependency>
 ```
 
-Create a client
+## Create a client
 
 
 ```
@@ -17,7 +17,7 @@ CassieqApi client = CassieqApi.createClient(server.getBaseUri().toString(), Cass
 
 The signed query string can be generated from the admin api
 
-Create a queue
+## Create a queue
 
 ```
 final QueueName queueName = QueueName.valueOf("your-queue");
@@ -25,13 +25,13 @@ final QueueName queueName = QueueName.valueOf("your-queue");
 client.createQueue(testAccountName, new QueueCreateOptions(queueName)).execute();
 ```
 
-Put a message into the queue
+## Put a message into the queue
 
 ```
 client.addMessage(AccountName.valueOf("test"), QueueName.valueOf("your-queue"), "message").execute();
 ```
 
-Get and ack a message from the queue
+## Get and ack a message from the queue
 
 ```
 final Response<GetMessageResponse> message = client.getMessage(testAccountName, queueName).execute();
