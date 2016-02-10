@@ -28,6 +28,8 @@ For a full list of granular permissions go to the admin panel permissions api.
 
 The advantage to transparent signature based auth is that you can pass the url to multiple teams and share common auth without leaking secrets.  To revoke access,  delete the key that was used to generate the signature.
 
+#### Example 
+
 For example, first we can create an account
 
 ```
