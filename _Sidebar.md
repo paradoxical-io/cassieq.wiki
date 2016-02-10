@@ -1,6 +1,6 @@
 - [Overview](.)
 - [Getting started](Getting-started)
-    - (Java client)[Java-client]
+    - [Java client](Java-client)
 - [Authentication](Authentication)
 - [Recipes](Recipes)
 - [Statistics](Statistics)
