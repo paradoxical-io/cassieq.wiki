@@ -7,3 +7,39 @@ Pull back our java client from maven
     <version>0.9</version>
 </dependency>
 ```
+
+Create a client
+
+
+```
+CassieqApi client = CassieqApi.createClient(server.getBaseUri().toString(), CassieqCredentials.signedQueryString("..."));
+```
+
+The signed query string can be generated from the admin api
+
+Create a queue
+
+```
+final QueueName queueName = QueueName.valueOf("your-queue");
+
+client.createQueue(testAccountName, new QueueCreateOptions(queueName)).execute();
+```
+
+Put a message into the queue
+
+```
+client.addMessage(AccountName.valueOf("test"), QueueName.valueOf("your-queue"), "message").execute();
+```
+
+Get and ack a message from the queue
+
+```
+final Response<GetMessageResponse> message = client.getMessage(testAccountName, queueName).execute();
+
+final GetMessageResponse body = message.body();
+
+final String popReceipt = body.getPopReceipt();
+
+final Response<ResponseBody> ackResponse = client.ackMessage(testAccountName, queueName, popReceipt).execute();
+```
+
