@@ -2,8 +2,8 @@ Pull back our java client from maven
 
 ```
 <dependency>
-    <groupId>com.esotericsoftware</groupId>
-     <artifactId>reflectasm</artifactId>
-    <version>${reflectasm.version}</version>
+    <groupId>io.paradoxical</groupId>
+     <artifactId>cassieq-client</artifactId>
+    <version>0.9</version>
 </dependency>
 ```
