@@ -26,8 +26,37 @@ GetQueueInformation (g)
 
 For a full list of granular permissions go to the admin panel permissions api.  
 
-The advantage to transparent signature based auth is that you can pass the url to multiple teams and share common auth without leaking secrets.  To revoke access, 
-delete the key that was used to generate the signature.
+The advantage to transparent signature based auth is that you can pass the url to multiple teams and share common auth without leaking secrets.  To revoke access,  delete the key that was used to generate the signature.
+
+For example, first we can create an account
+
+```
+curl -X POST --header 'Content-Type: application/json' --header 'Accept: application/json' -d '"test"' 'http://localhost:8081/admin/api/v1/accounts'
+
+{
+  "accountName": "test",
+  "keys": {
+    "primary": "Ez_2IXF07tmBA0a93YEXEqglPX-BbY6bXMrq594dixuYh7NyAY5AP0tDH-gn5xweOx88fuJV4XtPMK0DjTINOA",
+    "secondary": "zLhMSpyExx8XYTLS1y8LW6gdp6maCbD90mkFacyNWfdamM2pYAq45HEN4yLaVx0jQslbkNZrJQcAjUs-IrS7DQ"
+  }
+}
+```
+
+Now we can create granular permissions for just "update" and "ack":
+
+```
+curl -X POST --header 'Content-Type: application/json' --header 'Accept: application/json' -d '{ 
+  "accountName": "test", 
+  "keyName": "primary",
+  "levels": ["u", "a" ] 
+}' 'http://localhost:8081/admin/api/v1/permissions'
+
+{
+  "queryParam": "auth=ua&sig=cXMI49mULx0Abi0CU2kTQtZ1edzuP_gxtNJ6hcBrVXg"
+}
+```
+
+Any user who appends this query param to the end of an API will be authenticated to do update and ack actions ONLY on the test account.  
 
 ### Global
 
