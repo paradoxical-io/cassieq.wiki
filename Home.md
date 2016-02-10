@@ -1,17 +1,4 @@
-## Why make a queue on cassandra?
-
-Cassandra is a great datastore that is massively horizontally scaleable. It also exists at a lot of organizations
-already.  Being able to use a horizontally scaleable data store means you can ingest incredible amounts of messages.
- 
-Also by providing a simple docker container that houses an REST web api, you can scale out the queue by tossing 
-more docker instances at your cassandra queue.
-
-CassieQ is fully encapsulated and only needs to know your cassandra information. 
-
-For more information please see the side bar
-
 ## What is CassieQ?
-
 
 CassieQ is a distributed queue built on cassandra. CassieQ leverages lightweight transactions and message bucketing to avoid issues with queues modeled off deletes.
 
@@ -35,3 +22,17 @@ CassieQ provides:
     - DLQ's can be chained for more complex topologies
 - Max message delivery
     - Avoid poison messages with max delivery counts
+- Simple deployment with docker
+
+## Why make a queue on cassandra?
+
+Cassandra is a great datastore that is massively horizontally scaleable. It also exists at a lot of organizations
+already.  Being able to use a horizontally scaleable data store means you can ingest incredible amounts of messages.
+ 
+Also by providing a simple docker container that houses an REST web api, you can scale out the queue by tossing 
+more docker instances at your cassandra queue.
+
+CassieQ is fully encapsulated and only needs to know your cassandra information. 
+
+For more information please see the side bar
+
