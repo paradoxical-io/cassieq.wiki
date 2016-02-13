@@ -1,0 +1,87 @@
+# Current Schema
+
+The current schema can always be found [here](https://github.com/paradoxical-io/cassieq/blob/master/db/scripts/01_cassandra_queue.cql)
+
+### Account
+```
+CREATE TABLE account (
+    account_name text PRIMARY KEY,
+    keys map<text, text>
+);
+```
+
+### Queue
+```
+CREATE TABLE queue (
+  account_name text,
+  queuename text,
+  queue_stats_id text,
+  bucket_size int,
+  max_delivery_count int,
+  status int,
+  repair_worker_poll_freq_seconds int,
+  repair_worker_tombstone_bucket_timeout_seconds int,
+  delete_buckets_after_finalization boolean,
+  dlq_queue_name text,
+  version int,
+
+  PRIMARY KEY (account_name, queuename)
+);
+```
+
+### Queue Stats (counter table)
+```
+CREATE TABLE queue_stats (
+    queue_stats_id text PRIMARY KEY,
+    size counter
+);
+```
+
+### Pointers table
+```
+CREATE TABLE pointer (
+  queueid text,
+  pointer_type text,
+  value bigint,
+
+  PRIMARY KEY (queueid, pointer_type)
+);
+```
+
+### Queue monoton source table
+
+CREATE TABLE monoton (
+  queueid text PRIMARY KEY,
+  value bigint
+);
+
+### Messages table (the meat!)
+```
+CREATE TABLE message (
+  queueid text,
+  bucket_num bigint,
+  monoton bigint,
+  message text,
+  version int,
+  acked boolean,
+  next_visible_on timestamp,
+  delivery_count int,
+  tag text,
+  created_date timestamp,
+  updated_date timestamp,
+
+  PRIMARY KEY ((queueid, bucket_num), monoton)
+);
+```
+
+### Deletion job tracking
+```
+CREATE TABLE deletion_job (
+    account_name text,
+    queuename text,
+    version int,
+    bucket_size int,
+    queue_stats_id text,
+    PRIMARY KEY (account_name, queuename, version)
+);
+```
