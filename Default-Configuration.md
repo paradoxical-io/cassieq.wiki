@@ -1,0 +1,98 @@
+# Here is CassieQ's default configuration
+
+    server:
+      adminMinThreads: 1
+      adminMaxThreads: 64
+      applicationConnectors:
+        - type: http
+          port: 8080
+      adminConnectors:
+        - type: http
+          port: 8081
+  
+    allocation:
+      strategy: ${env.ALLOCATION_STRATEGY!'CLUSTER'}
+  
+    cassandra:
+      clusterName: ${env.CLUSTER_NAME!'cassieq'}
+      keyspace: ${env.KEYSPACE!'cassieq'}
+      contactPoints: [${env.CONTACT_POINTS!'192.168.99.100'}]
+      port: ${env.CASSANDRA_PORT!9042}
+      socketOptions:
+        keepAlive: true
+      poolingOptions:
+        local:
+            coreConnections: ${env.LOCAL_CORE_CONNECTIONS!1}
+            maxSimultaneousRequests: ${env.LOCAL_MAX_SIMUL_CONNECTIONS!1500}
+            minSimultaneousRequests: ${env.LOCAL_MIN_SIMUL_CONNECTIONS!1}
+            maxConnections: ${env.LOCAL_MAX_CONNECTIONS!1500}
+        remote:
+            coreConnections: ${env.REMOTE_REMOTE_CONNECTIONS!1}
+            maxSimultaneousRequests: ${env.REMOTE_MAX_SIMUL_CONNECTIONS!500}
+            minSimultaneousRequests: ${env.REMOTE_MIN_SIMUL_CONNECTIONS!1}
+            maxConnections: ${env.REMOTE_MAX_CONNECTIONS!500}
+      authProvider:
+        type: ${env.AUTH_PROVIDER!"plainText"}
+        username: ${env.USERNAME!'test'}
+        password: ${env.PASSWORD!'test'}
+      queryOptions:
+        consistencyLevel: ${env.CONSISTENCY_LEVEL!"LOCAL_QUORUM"}
+        serialConsistencyLevel: LOCAL_SERIAL
+      reconnectionPolicy:
+        type: exponential
+        baseDelay: 1 second
+        maxDelay: 30 seconds
+    <#if env.USE_SSL?has_content && env.USE_SSL == "true">
+      ssl:
+        port: ${env.SSL_PORT!9043}
+      loadBalancingPolicy:
+        dataCenter: ${env.DATA_CENTER}
+    </#if>
+  
+    <#if env.USE_METRICS_GRAPHITE?has_content && env.USE_METRICS_GRAPHITE == "true">
+    metrics:
+      reporters:
+        - type: graphite
+          host: ${env.GRAPHITE_URL!'192.168.99.100'}
+          port: ${env.GRAPHITE_PORT!'2003'}
+          prefix: ${env.GRAPHITE_PREFIX!''}
+          frequency: 1 second
+    </#if>
+  
+  
+    # Logging settings.
+    logging:
+  
+      # The default level of all loggers. Can be OFF, ERROR, WARN, INFO, DEBUG, TRACE, or ALL.
+      level: INFO
+  
+      # Logger-specific levels
+      loggers:
+  
+        # Sets the level for 'com.example.app' to DEBUG.
+         com.godaddy.domains : ALL
+  
+         com.sun.jersey.api.container.filter.LoggingFilter : INFO
+  
+      appenders:
+        # Log warnings and errors to stderr
+        - type: console
+          threshold: INFO
+          target: stderr
+          logFormat: "%d [%p] %marker [%mdc{corrId}] %logger %m%n"
+  
+        # Log info, warnings and errors to our apps' main log.
+        # Rolled over daily and retained for 5 days.
+        - type: file
+          threshold: ALL
+          currentLogFilename: /data/logs/debug.log
+          archivedLogFilenamePattern: /data/logs/debug-%d.log.gz
+          archivedFileCount: 5
+  
+        # Log debug messages, info, warnings and errors to our apps' debug log.
+        # Rolled over hourly and retained for 6 hours
+        - type: file
+          threshold: WARN
+          currentLogFilename: /data/logs/error.log
+          archivedLogFilenamePattern: /data/logs/error-%d{yyyy-MM-dd-hh}.log.gz
+          archivedFileCount: 6
