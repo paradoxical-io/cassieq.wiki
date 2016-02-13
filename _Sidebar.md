@@ -7,3 +7,5 @@
 - [Statistics](Statistics)
 - [Custom config files](Configs)
 - [How does CassieQ work](How does CassieQ work)
+- [Internals](Internals)
+    - [Cassandra Schema](Cassandra Schema)
