@@ -49,11 +49,12 @@ CREATE TABLE pointer (
 ```
 
 ### Queue monoton source table
-
+```
 CREATE TABLE monoton (
   queueid text PRIMARY KEY,
   value bigint
 );
+```
 
 ### Messages table (the meat!)
 ```
