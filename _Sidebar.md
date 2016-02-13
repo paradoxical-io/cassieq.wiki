@@ -2,7 +2,7 @@
 - [Getting started](Getting-started)
     - [Java client](Java-client)
 - [Authentication](Authentication)
-- [HTTPS](HTTPS)
+- [HTTPS](Configuring HTTPS)
 - [Recipes](Recipes)
 - [Statistics](Statistics)
 - [Custom config files](Configs)
