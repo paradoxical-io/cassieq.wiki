@@ -8,7 +8,7 @@ Run
 docker run -it paradoxical/cassieq default-config
 ```
 
-This will print a default config (it will be _a lot_) to the console. Pipe this to a `configuration.yml` and mount it at  `/data/conf`
+This will print a default config (it will be _a lot_) to the console. Pipe this to a `configuration.yml` and mount it at  `/data/conf`. The default config can be found here.
 
 ## Overriding hazelcast configurations
 
