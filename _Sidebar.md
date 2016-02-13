@@ -3,6 +3,7 @@
     - [Java client](Java-client)
 - [Authentication](Authentication)
 - [HTTPS](Configuring HTTPS)
+- [API](http://editor.swagger.io/#/?import=https://raw.githubusercontent.com/paradoxical-io/cassieq/feature/swagger-editor/swagger.yaml)
 - [Recipes](Recipes)
 - [Statistics](Statistics)
 - [Custom config files](Configs)
