@@ -14,9 +14,9 @@ This also provides full access by account but doesn't expose your access key pub
 Requests are signed using HMAC-SHA256 and the following format (newlines using `\n`)
 
 ```
-AccountName\n
-RequestMethod\n
-/RequestPath
+<AccountName>\n
+<RequestMethod>\n
+<RequestPath>
 ```
 
 For example
