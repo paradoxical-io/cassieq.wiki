@@ -1,4 +1,4 @@
-Pull back our java client from maven
+Pull back our java client from maven [![cassieq-client](https://img.shields.io/maven-central/v/io.paradoxical/cassieq-client.svg)]
 
 ```
 <dependency>
@@ -42,4 +42,3 @@ final String popReceipt = body.getPopReceipt();
 
 final Response<ResponseBody> ackResponse = client.ackMessage(testAccountName, queueName, popReceipt).execute();
 ```
-
