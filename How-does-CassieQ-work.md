@@ -9,7 +9,7 @@ Messages are always put into the bucket they correlate to, regardless if previou
 Readers keep an active pointer to the bucket they are on, only moving off the bucket IFF
 
 - All the messages they have read in the bucket are consumed 
-- The monotonic provider has moved past the current bucket
+- The monotonic provider has moved past the current bucket (meaning the bucket could still be written into)
 
 
 When a message is consumed, it is put into an "invisibility" state.  This means that if the message isn't acked within the visibility timeout it becomes visible again.  Most other queue systems deal with this by detecting severed connections but since cassieq is http based and connectionless we can't rely on that.
