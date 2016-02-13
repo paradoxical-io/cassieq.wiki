@@ -6,6 +6,22 @@ CassieQ has three forms of authentication
 
 All configuration is done via the CassieQ admin port API
 
+## Creating an account
+
+To create an account you can use the api exposed on the admin port!
+
+```
+curl -X POST --header 'Content-Type: application/json' --header 'Accept: application/json' -d '"test"' 'http://localhost:8081/admin/api/v1/accounts'
+
+{
+  "accountName": "test",
+  "keys": {
+    "primary": "Ez_2IXF07tmBA0a93YEXEqglPX-BbY6bXMrq594dixuYh7NyAY5AP0tDH-gn5xweOx88fuJV4XtPMK0DjTINOA",
+    "secondary": "zLhMSpyExx8XYTLS1y8LW6gdp6maCbD90mkFacyNWfdamM2pYAq45HEN4yLaVx0jQslbkNZrJQcAjUs-IrS7DQ"
+  }
+}
+```
+
 ### Signing Requests
 
 Authenticating to CassieQ using signed HTTP requests is the simplest *secure* method of authentication. 
@@ -56,21 +72,7 @@ The advantage to transparent signature based auth is that you can pass the url t
 
 #### Example 
 
-For example, first we can create an account
-
-```
-curl -X POST --header 'Content-Type: application/json' --header 'Accept: application/json' -d '"test"' 'http://localhost:8081/admin/api/v1/accounts'
-
-{
-  "accountName": "test",
-  "keys": {
-    "primary": "Ez_2IXF07tmBA0a93YEXEqglPX-BbY6bXMrq594dixuYh7NyAY5AP0tDH-gn5xweOx88fuJV4XtPMK0DjTINOA",
-    "secondary": "zLhMSpyExx8XYTLS1y8LW6gdp6maCbD90mkFacyNWfdamM2pYAq45HEN4yLaVx0jQslbkNZrJQcAjUs-IrS7DQ"
-  }
-}
-```
-
-Now we can create granular permissions for just "update" and "ack":
+First create an account (follow instructions above,) and then you can create granular permissions for just "update" and "ack" (for example):
 
 ```
 curl -X POST --header 'Content-Type: application/json' --header 'Accept: application/json' -d '{ 
