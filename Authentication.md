@@ -1,15 +1,41 @@
 CassieQ has three forms of authentication
  
 - Global account access via key
-- Endpoint signing by key
-- Granular access via permission claims by account
+- Signed requests using an account key
+- Granular access via permission query string claims by account
 
 All configuration is done via the CassieQ admin port API
- 
+
+### Signing Requests
+
+Authenticating to CassieQ using signed HTTP requests is the simplest *secure* method of authentication. 
+This also provides full access by account but doesn't expose your access key publicly.  
+
+Requests are signed using HMAC-SHA256 and the following format (newlines using `\n`)
+
+```
+AccountName\n
+RequestMethod\n
+/RequestPath
+```
+
+For example
+
+```
+TestAccount\n
+GET\n
+/api/v1/accounts/TestAccount/queues/foo/messages/next
+```
+
+Authentication is accomplished by taking a signature of this string and putting it in the authorization header as 
+
+```
+Authorization: Signed <signature>
+```
+
 ### Claims
 
-Claims by account is the *preferred* method. To generate a claim for a user, you can create a named account key for that group (such as "ui-members") and create
-permission based url params for them. This may look of the form:
+Claims by account is the *preferred* method, and gives you the most granular authorization control to your account. Claims are passed in the url as query string parameters. To generate signed claims for a user, you can create a named account key for that group (such as "ui-members") and create permission based url params using that key. This may look of the form:
 
 ```
 ?auth=puag&sig=NygRs9GBh9n_i2s7KTMof0us-RXm5nt3RnlWKb3N15A
@@ -60,44 +86,19 @@ curl -X POST --header 'Content-Type: application/json' --header 'Accept: applica
 
 Any user who appends this query param to the end of an API will be authenticated to do update and ack actions ONLY on the test account.  
 
-### Global
+### Key based authentication
 
-This generates global access by account.
+This is by far the easiest method, but also the least secure, since account keys are transmitted with each request. This grants full access by account.
 
-Global account access is via header parameters. Add your account key as the authorization header with the value
+Key based authentication is done via passing an account key in the authorization header such as
 
 ```
-Key: <your key>
+Authorization: Key <your account key>
 ```
 
 This is not the recommended authentication case but is supported and is currently the only way to experiment with the 
 swagger API.  Put your access key into the swagger api key section for access.
 
-### Endpoint singing by key
-
-This also provides global access by account but doesn't expose your access key publicly.  
-
-Generate auth tokens by signing using Hmac256 the following (newlines using `\n`)
-
-```
-AccountName
-RequestMethod
-/RequestPath
-```
-
-For example
-
-```
-TestAccount
-GET
-/api/v1/accounts/TestAccount/queues/foo/messages/next
-```
-
-And taking this signed value and putting it in the auth header as 
-
-```
-Signed: <signature>
-```
 
 ## Key rotation
 
