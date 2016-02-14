@@ -30,4 +30,4 @@ Queue size is available as a direct endpoint in the API.
 
 ## Kibana json
 
-CassieQ has a basic kibana json dashboard file available in our [root source tree](https://github.com/paradoxical-io/cassieq/blob/master/graphana-cassieq-stats.json)
+CassieQ has a basic kibana json dashboard file available in our [root source tree](https://github.com/paradoxical-io/cassieq/blob/master/defaults/graphana-cassieq-stats.json)
