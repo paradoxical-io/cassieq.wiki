@@ -41,12 +41,10 @@ CassieQ opens up 2 ports, 8080 and 8081.
 
 Nested properties are only enabled if the parent is enabled
 
-- CLUSTER_NAME
-- KEYSPACE
+- KEYSPACE - the Cassandra keyspace cassieq is in 
 - CONTACT_POINTS
-- AUTH_PROVIDER - defaults to "plainText"
-- USERNAME
-- PASSWORD
+- USERNAME - Cassandra username
+- PASSWORD - Cassandra password
 - CONSISTENCY_LEVEL - defaults to LOCAL_QUOURUM
 - CASSANDRA_PORT - defaults to 9042
 - USE_SSL - "true" or "false"
