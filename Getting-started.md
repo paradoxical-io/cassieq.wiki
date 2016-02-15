@@ -37,9 +37,11 @@ CassieQ opens up 2 ports, 8080 and 8081.
 - 8080 is the public API and should be secured as such
 - 8081 is the admin port and should not be made publicly visible
 
-## Available env vars
+## General env vars
 
 Nested properties are only enabled if the parent is enabled
+
+To enable https check the https page in the side bar for setup env bars 
 
 - KEYSPACE - the Cassandra keyspace cassieq is in 
 - CONTACT_POINTS
