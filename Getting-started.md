@@ -41,7 +41,7 @@ CassieQ opens up 2 ports, 8080 and 8081.
 
 Nested properties are only enabled if the parent is enabled
 
-To enable https check the https page in the side bar for setup env bars 
+To enable https check the https page in the side bar for setup env vars
 
 - KEYSPACE - the Cassandra keyspace cassieq is in 
 - CONTACT_POINTS
