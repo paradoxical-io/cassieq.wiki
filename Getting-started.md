@@ -4,19 +4,15 @@ To get started using CassieQ first pull down the docker container.
 docker pull paradoxical/cassieq
 ```
 
-## Bootstrapping
+## Setting up Cassandra
 
-You'll need to have a keyspace and a contact point to hit your cassandra cluster, along with a username and password for credentials.  CassieQ requires specific tables to be set up for tracking, and can bootstrap the tables for you.
+You'll need to have a keyspace and a contact point to hit your cassandra cluster, along with a username and password for credentials.  CassieQ requires specific tables to be set up for message tracking, but can setup all the required tables for you using the `setup-db` command.
 
 ```
-docker run -it \
-    -e KEYSPACE="" \
-    -e CONTACT_POINTS="" \
-    -e USERNAME="" \
-    -e PASSWORD="" \
-    paradoxical/cassieq \
-    bootstrap
+$ docker run -it paradoxical/cassieq setup-db -i <CASSANDRA_CLUSTER_IP> -k <KEYSPACE> [-u <USER_NAME>] [-p <PASSWORD>]
 ```
+
+For all the supported options go [here](Setup Database Command)
 
 ## Running cassieq
 
