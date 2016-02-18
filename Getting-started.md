@@ -46,23 +46,35 @@ CassieQ opens up 2 ports, 8080 and 8081.
 
 ## General env vars
 
-Nested properties are only enabled if the parent is enabled
+To find all the available environment variables please run
 
-To enable https check the https page in the side bar for setup env vars
+```
+docker run -it paradoxical/cassieq help
+```
 
-- KEYSPACE - the Cassandra keyspace cassieq is in 
-- CONTACT_POINTS
-- USERNAME - Cassandra username
-- PASSWORD - Cassandra password
-- CONSISTENCY_LEVEL - defaults to LOCAL_QUOURUM
-- CASSANDRA_PORT - defaults to 9042
-- USE_SSL - "true" or "false"
-  - SSL_PORT - defaults to 9043
-  - DATA_CENTER - uses this data center as a load balancing policy
-- USE_METRICS_GRAPHITE - "true" or "false"
-  - GRAPHITE_URL 
-  - GRAPHITE_PREFIX 
-- LOGSTASH_CUSTOM_APP_NAME
+As an example, you may see an output similiar (though variables may change over time with different release versions)
 
+```
+EnvVar                    CurrentValue                   DefaultValue                   HelpText
+REMOTE_MAX_CONNECTIONS    500                            500                            The max number of connections to a remote data center
+CONSISTENCY_LEVEL         LOCAL_QUORUM                   LOCAL_QUORUM                   The consistency level of queries
+HTTPS                     false                          false                          Enable or disable https
+HTTPS_KEY_STORE_TYPE      PKCS12                         PKCS12                         The https keystore type
+HTTPS_KEY_STORE_PATH      /data/https/serverKeys.p12     /data/https/serverKeys.p12     The keystore path
+HTTPS_KEY_STORE_PASSWORD                                                                The keystore password
+HTTPS_VALIDATE_CERTS      true                           true                           Whether to do cert validation or not
+ALLOCATION_STRATEGY       NONE                           NONE                           The repair worker queue distribution strategy
+USE_METRICS_GRAPHITE      false                          false                          Enable graphite publishing
+GRAPHITE_URL              192.168.99.100                 192.168.99.100                 The graphite endpoint url
+GRAPHITE_PORT             2003                           2003                           The graphite port
+DB_SCRIPTS_PATH           /data/db                       /data/db                       The location of the cql scripts for bootstrapping/dev mode
+CLUSTER_NAME              cassieq                        cassieq                        The cassandra cluster name
+CONTACT_POINTS            192.168.99.100                 192.168.99.100                 The cassandra cluster contact points
+KEYSPACE                  cassieq                        cassieq                        The cassandra keyspace cassieq lives in
+CASSANDRA_PORT            9042                           9042                           The cassandra cql client port
+USERNAME                                                                                The cassandra username
+PASSWORD                                                                                The cassandra password
+GRAPHITE_PREFIX                                                                         The graphite prefix
+```
 
     
