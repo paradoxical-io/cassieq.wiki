@@ -2,6 +2,7 @@
 - [Getting started](Getting-started)
     - [Java client](Java-client)
     - [Community client(s)](Community-clients)
+        - [Client Guidelines](Client Guidelines)
 - [Authentication](Authentication)
 - [HTTPS](Configuring HTTPS)
 - [API](api)
