@@ -89,8 +89,9 @@ curl -X POST --header 'Content-Type: application/json' --header 'Accept: applica
 Any user who appends this query param to the end of an API will be authenticated to do update and ack actions ONLY on the test account.  
 
 ### Key based authentication
+##### (Using this method of authentication should be avoided)
 
-This is by far the easiest method, but also the least secure, since account keys are transmitted with each request. This grants full access by account.
+This is by far the easiest method, but also the least secure, since account keys are transmitted with each request. This grants full access by account. This was added for testing purposes only to make the swagger ui would work.
 
 Key based authentication is done via passing an account key in the authorization header such as
 
