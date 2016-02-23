@@ -1,3 +1,5 @@
+This is the official supported client.
+
 Pull back our java client from maven [![Maven Central](https://img.shields.io/maven-central/v/io.paradoxical/cassieq-client.svg)](http://search.maven.org/#search%7Cga%7C1%7Ca%3A%22cassieq-client%22)
 
 ```
