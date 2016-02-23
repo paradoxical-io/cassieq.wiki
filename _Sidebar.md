@@ -1,6 +1,7 @@
 - [Overview](.)
 - [Getting started](Getting-started)
     - [Java client](Java-client)
+    - [Ruby client(s)](Ruby-clients)
 - [Authentication](Authentication)
 - [HTTPS](Configuring HTTPS)
 - [API](api)
