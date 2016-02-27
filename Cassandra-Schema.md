@@ -4,7 +4,7 @@ The current schema can always be found [here](https://github.com/paradoxical-io/
 
 Schemas are versioned, and later versions of CassieQ may provide migrations to update the schema.  CassieQ creates an automatic `db_version` table to track these migrations, so future cql bootstrapping will apply the specified migrations.
 
-To upgrade your schema you can use the `setup_db` command:
+To upgrade your schema you can use the `setup_db` command on your existing keyspace. All tables will be migrated. If you have never setup a cassieq db, new tables will be auto created
 
 ```
 $ docker run -it paradoxical/cassieq setup-db
