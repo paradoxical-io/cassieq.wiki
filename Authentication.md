@@ -109,7 +109,7 @@ Authentication is accomplished by taking a signature of this string and putting 
 Authorization: Signed <signature>
 ```
 
-If you do not send the `x-cassieq-request-time` header you must still hash a time value using the known value of UTC 0
+If you do not send the `x-cassieq-request-time` header you must still include a time value in the signature using the known value of UTC 0
 
 ```
 1969-12-31T16:00:00-08:00
