@@ -8,7 +8,7 @@ All configuration is done via the CassieQ admin port API
 
 ## Creating an account
 
-To create an account you can use the api exposed on the admin port!
+To create an account you can use the api exposed on the admin port.
 
 ```
 curl -X POST --header 'Content-Type: application/json' --header 'Accept: application/json' -d '"test"' 'http://localhost:8081/admin/api/v1/accounts'
@@ -21,6 +21,46 @@ curl -X POST --header 'Content-Type: application/json' --header 'Accept: applica
   }
 }
 ```
+
+
+### Claims
+
+Claims by account is the *preferred* method, and gives you the most granular authorization control to your account. Claims are passed in the url as query string parameters. To generate signed claims for a user, you can create a named account key for that group (such as "ui-members") and create permission based url params using that key. This may look of the form:
+
+```
+?auth=puag&sig=NygRs9GBh9n_i2s7KTMof0us-RXm5nt3RnlWKb3N15A
+```
+
+Which can be appended to any API url.  The auth is of a simple form (concatenation of single character based permissions) which in this scenario indicates
+
+```
+PutMessage (p)
+UpdateMessage (u)
+AckMessage (a)
+GetQueueInformation (g)
+```
+
+For a full list of granular permissions go to the admin panel permissions api.  
+
+The advantage to transparent signature based auth is that you can pass the url to multiple teams and share common auth without leaking secrets.  To revoke access,  delete the key that was used to generate the signature.
+
+#### Example 
+
+First create an account (follow instructions above,) and then you can create granular permissions for just "update" and "ack" (for example):
+
+```
+curl -X POST --header 'Content-Type: application/json' --header 'Accept: application/json' -d '{ 
+  "accountName": "test", 
+  "keyName": "primary",
+  "levels": ["u", "a" ] 
+}' 'http://localhost:8081/admin/api/v1/permissions'
+
+{
+  "queryParam": "auth=ua&sig=cXMI49mULx0Abi0CU2kTQtZ1edzuP_gxtNJ6hcBrVXg"
+}
+```
+
+Any user who appends this query param to the end of an API will be authenticated to do update and ack actions ONLY on the test account.  
 
 ### Signing Requests
 
@@ -69,44 +109,11 @@ Authentication is accomplished by taking a signature of this string and putting 
 Authorization: Signed <signature>
 ```
 
-### Claims
-
-Claims by account is the *preferred* method, and gives you the most granular authorization control to your account. Claims are passed in the url as query string parameters. To generate signed claims for a user, you can create a named account key for that group (such as "ui-members") and create permission based url params using that key. This may look of the form:
+If you do not send the `x-cassieq-request-time` header you must still hash a time value using the known value of UTC 0
 
 ```
-?auth=puag&sig=NygRs9GBh9n_i2s7KTMof0us-RXm5nt3RnlWKb3N15A
+1969-12-31T16:00:00-08:00
 ```
-
-Which can be appended to any API url.  The auth is of a simple form (concatenation of single character based permissions) which in this scenario indicates
-
-```
-PutMessage (p)
-UpdateMessage (u)
-AckMessage (a)
-GetQueueInformation (g)
-```
-
-For a full list of granular permissions go to the admin panel permissions api.  
-
-The advantage to transparent signature based auth is that you can pass the url to multiple teams and share common auth without leaking secrets.  To revoke access,  delete the key that was used to generate the signature.
-
-#### Example 
-
-First create an account (follow instructions above,) and then you can create granular permissions for just "update" and "ack" (for example):
-
-```
-curl -X POST --header 'Content-Type: application/json' --header 'Accept: application/json' -d '{ 
-  "accountName": "test", 
-  "keyName": "primary",
-  "levels": ["u", "a" ] 
-}' 'http://localhost:8081/admin/api/v1/permissions'
-
-{
-  "queryParam": "auth=ua&sig=cXMI49mULx0Abi0CU2kTQtZ1edzuP_gxtNJ6hcBrVXg"
-}
-```
-
-Any user who appends this query param to the end of an API will be authenticated to do update and ack actions ONLY on the test account.  
 
 ### Key based authentication
 ##### (Using this method of authentication should be avoided)
