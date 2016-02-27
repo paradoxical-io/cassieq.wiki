@@ -32,15 +32,35 @@ Requests are signed using HMAC-SHA256 and the following format (newlines using `
 ```
 <AccountName>\n
 <RequestMethod>\n
-<RequestPath>
+<RequestPath>\n
+<RequestTime>
 ```
+
+Request time is formatted as ISO `yyyy-MM-dd'T'HH:mm:ssZZ` UTC and its raw value should be included as header `x-cassieq-request-time`
 
 For example
+```
+2 > POST http://localhost:20531/api/v1/accounts/testAccount/queues
+2 > Accept-Encoding: gzip
+2 > Authorization: Signed MUaxxXIIuQ_z04G_mLLAOb0bd73khxUat7G-X6fhxnI
+2 > Connection: keep-alive
+2 > Content-Length: 278
+2 > Content-Type: application/json; charset=UTF-8
+2 > Host: localhost:20531
+2 > User-Agent: okhttp/2.5.0
+2 > x-cassieq-request-time: 2016-02-27T20:54:44Z
+{
+  "queueName" : "testQueue"
+}
+```
+
+Notice the `Authorization: Signed ` block. The signature is computed by signing the following newline delimited block:
 
 ```
-TestAccount\n
-GET\n
-/api/v1/accounts/TestAccount/queues/foo/messages/next
+testAccount\n
+POST\n
+/api/v1/accounts/testAccount/queues\n
+2016-02-27T20:54:44Z
 ```
 
 Authentication is accomplished by taking a signature of this string and putting it in the authorization header as 
