@@ -36,3 +36,7 @@ CassieQ is fully encapsulated and only needs to know your cassandra information.
 
 For more information please see the side bar
 
+## Presentations
+
+Check out [this presentation of cassieq](https://www.youtube.com/watch?v=LwOq6x-KUAE) at the 2016 Cassandra Summit 
+
